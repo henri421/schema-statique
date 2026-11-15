@@ -33,6 +33,14 @@ jobs:
           "
           node --check verification.js
           rm verification.js
+      # Copies generees depuis aedificium-ui a jour (audit du 10/11/2026, R12).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copies d'aedificium-ui a jour
+        run: |
+          git clone --depth 1 https://github.com/henri421/aedificium-ui "$RUNNER_TEMP/aedificium-ui"
+          node "$RUNNER_TEMP/aedificium-ui/scripts/copier-projets.mjs" --verif "feuilles" projets projets-stockage langue feuilles-dom
       # Publication conditionnee aux tests (audit du 10/11/2026, I7).
       - name: Tests
         run: |
