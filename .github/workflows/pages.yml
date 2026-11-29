@@ -40,7 +40,7 @@ jobs:
       - name: Copies d'aedificium-ui a jour
         run: |
           git clone --depth 1 https://github.com/henri421/aedificium-ui "$RUNNER_TEMP/aedificium-ui"
-          node "$RUNNER_TEMP/aedificium-ui/scripts/copier-projets.mjs" --verif "feuilles" projets projets-stockage langue feuilles-dom
+          node "$RUNNER_TEMP/aedificium-ui/scripts/copier-projets.mjs" --verif "feuilles" projets projets-stockage langue feuilles-dom cartouche-projet liens moteur format
       # Publication conditionnee aux tests (audit du 10/11/2026, I7).
       - name: Tests
         run: |
